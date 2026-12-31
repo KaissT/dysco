@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "name": "Mini-jeux : Bulles",
+    "image": "assets/exercices/bulle.png",
+    "targets": [
+      0
+    ],
+    "defaultTime": 15,
+    "movements": []
+  },
+  {
+    "id": 1781561580351,
+    "name": "Equilibre Facile",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      5,
+      6,
+      31,
+      32
+    ]
+  },
+  {
+    "id": 1781561955847,
+    "name": "Equilibre Moyen",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      7,
+      8,
+      13,
+      14,
+      21,
+      22
+    ]
+  },
+  {
+    "id": 1781562012725,
+    "name": "Equilibre Difficile",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      38,
+      37,
+      32,
+      31,
+      24,
+      23,
+      14,
+      13,
+      7,
+      8
+    ]
+  },
+  {
+    "id": 1781562139125,
+    "name": "Dissociation Facile",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "id": 1781562251505,
+    "name": "Dissociation Moyen",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      39,
+      40,
+      3,
+      4,
+      2,
+      1
+    ]
+  },
+  {
+    "id": 1781562312663,
+    "name": "Dissociation Difficile",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      1,
+      2,
+      3,
+      4,
+      19,
+      20,
+      25,
+      26,
+      33,
+      34
+    ]
+  },
+  {
+    "id": 1781562472165,
+    "name": "Coordination Facile",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      34,
+      33,
+      29,
+      30
+    ]
+  },
+  {
+    "id": 1781562507551,
+    "name": "Coordination Moyen",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      6,
+      5,
+      9,
+      10,
+      12,
+      18
+    ]
+  },
+  {
+    "id": 1781562557334,
+    "name": "Coordination Difficile",
+    "image": "assets/exercices/bulle.png",
+    "targets": [],
+    "defaultTime": 5,
+    "movements": [
+      2,
+      2,
+      11,
+      12,
+      18,
+      39,
+      40,
+      34,
+      33
+    ]
+  }
+]

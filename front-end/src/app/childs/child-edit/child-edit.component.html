@@ -1,0 +1,78 @@
+<div class="container">
+    <div class="identity">
+        <h1>Identité</h1>
+        <div class="photo">
+          <img [src]="photoPreview ?? currentChild?.photo ?? '../assets/portraits/default.png'" alt="photo">
+          <input
+            type="file"
+            #fileInput
+            style="display: none;"
+            accept="image/png, image/jpeg"
+            (change)="onFileSelected($event)"
+          />
+          <button (click)="fileInput.click()">Changer photo</button>
+        </div>
+        <div class="inputs">
+            <h2>Prénom</h2>
+            <input type="text" name="firstName" id="fName" [(ngModel)]="firstName">
+            <p class="warn" *ngIf="nameInputVerified == false"  >Veuillez renseigner le Prénom !</p>
+            <h2>Pseudo</h2>
+            <input type="text" name="pseudo" id="pseudo" [(ngModel)]="pseudo">
+            <p class="warn" *ngIf="usernameInputVerified == false"  >Veuillez renseigner le Pseudo !</p>
+        </div>
+    </div>
+    <div class="profile">
+        <div class="therap">
+            <div class="setup-therap">
+                <h1>Profil thérapeutique</h1>
+                <button class="save-btn" (click)="onClickSave()">Enregistrer</button>
+            </div>
+            <div class="tags" >
+                <app-disorder
+                    *ngFor="let disorder of allDisorders"
+                    [disorder]="disorder.name"
+                    [selected]="isSelected(disorder)"
+                    class="tag"
+                ></app-disorder>
+                <div class="addDis">
+                    <button id="add" type="button" (click)="onAddDisorderClick()">+</button>
+                    <input
+                        *ngIf="showAddDisorder"
+                        type="text"
+                        name="disorder"
+                        id="addDisorder"
+                        [(ngModel)]="addDisorderValue"
+                        (keyup.enter)="onEnterDisorder()"
+                    >
+                </div>
+            </div>
+        </div>
+        <div class="setup">
+            <h1>Programmes Assignés</h1>
+            <div id="timepExe">
+                <h3>Temps par exercice</h3>
+                <input type="text" name="timePerExercice" id="time" [(ngModel)]="timePerExerciceStr">
+                <p>secondes</p>
+            </div>
+            <div class="pgm-container">
+                <div class="pgm-grid">
+                    <div class="pgm-card" *ngFor="let program of programs">
+                        <app-program
+                            [program]="program"
+                            [childId]="currentChild?.id"
+                            (programSelected)="onProgramSelected($event)"
+                            (programRemoved)="onProgramRemoved($event)">
+                        </app-program>
+                    </div>
+                    <div>
+                        <app-profile-card [isAddMode]="true" title="Ajouter" (click)="onAddPgm()"></app-profile-card>
+                        <app-programs-drawer-list [isOpen]="isDrawerOpen" [programs]="programs" (closeDrawer)="isDrawerOpen = false" (programsSelected)="getProgramList($event)">
+                          <h2>Liste des programmes existants</h2>
+                        </app-programs-drawer-list>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

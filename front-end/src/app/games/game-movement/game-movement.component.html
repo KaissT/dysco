@@ -1,0 +1,19 @@
+<div id="gamecontent">
+  <app-title>{{currentProgram?.name }}</app-title>
+
+  <div class="exercise-layout">
+    <app-game-movement-camera #cameraComponent></app-game-movement-camera>
+
+    <app-game-movement-scoring
+      class="score"
+      [programId]="currentProgram?.id!"
+      [childId]="currentChild?.id!"
+      (timerEnded)="handleTimerEnd()"
+      (photoRequested)="handlePhotoRequested()"
+      (nextMovementRequested)="cameraComponent.startCamera()">
+    </app-game-movement-scoring>
+  </div>
+
+  <router-outlet></router-outlet>
+  <app-game-feedback></app-game-feedback>
+</div>

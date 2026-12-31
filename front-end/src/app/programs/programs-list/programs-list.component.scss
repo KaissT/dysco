@@ -1,0 +1,16 @@
+.container {
+  display: block;
+  padding: 0 2rem;
+}
+
+.header {
+  text-align: center;
+}
+
+.grid {
+  margin: 50px 0 50px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 260px);
+  gap: 2rem 3rem;
+  justify-content: center;
+}

@@ -1,0 +1,19 @@
+<div *ngIf="program" class='programs-drawer-item' [class.selected]="selected">
+
+  <div class="program-info">
+    <span class="program-name">{{program.name}}</span>
+  </div>
+
+  <div class="program-actions" *ngIf="program.id !== 1">
+    <button class="btn-edit" (click)="onEditProgram($event, program)" title="Modifier le programme">
+      <i class="fas fa-cog"></i>
+    </button>
+    <button class="btn-delete" (click)="onDeleteProgram($event, program)" title="Supprimer le programme">
+      <i class="fas fa-trash"></i>
+    </button>
+  </div>
+
+  <div class="checkbox-container">
+     <div class="checkbox" [class.checked]="selected"></div>
+  </div>
+</div>

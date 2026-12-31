@@ -1,0 +1,28 @@
+.card-wrapper {
+  position: relative;
+  height: 100%;
+}
+
+.btn-delete-wrapper {
+  position: absolute;
+  top: -15px;
+  right: -20px;
+  z-index: 10;
+
+  ::ng-deep .playful-button {
+    width: 36px;
+    height: 50px;
+    min-width: unset;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.icon-actions {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}

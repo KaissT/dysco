@@ -1,0 +1,31 @@
+<div class="card-wrapper" [ngClass]="{'add-mode': isAddMode, 'profile-mode': !isAddMode && !imageMode, 'image-mode': imageMode}">
+
+  <!-- Mode Ajout -->
+  <ng-container *ngIf="isAddMode">
+    <div class="add-icon">
+      <i class="fas fa-plus"></i>
+    </div>
+    <span>{{ title || 'Ajouter' }}</span>
+  </ng-container>
+
+  <!-- Avatar blob (mode profil) -->
+  <div class="avatar-wrapper" *ngIf="!isAddMode && !imageMode">
+    <img [src]="avatarSrc ?? '../assets/portraits/default.png'" alt="{{ title }}" class="avatar">
+  </div>
+
+  <!-- Image complète (mode programme) -->
+  <div class="image-container" *ngIf="imageMode">
+    <img *ngIf="avatarSrc" [src]="avatarSrc" alt="{{ title }}" class="program-image">
+  </div>
+
+  <!-- Corps commun (modes profil & image) -->
+  <div class="card-body" *ngIf="!isAddMode">
+    <h2>{{ title }}</h2>
+    <p class="pseudo" *ngIf="subtitle && !imageMode">&#64;{{ subtitle }}</p>
+
+    <div class="card-actions">
+      <ng-content></ng-content>
+    </div>
+  </div>
+
+</div>

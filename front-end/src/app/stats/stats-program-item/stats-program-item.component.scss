@@ -1,0 +1,38 @@
+.stats-program-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background-color: white;
+  border: 3px solid var(--color-neutral-dark);
+  border-radius: 15px 30px 20px 40px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-shadow: 4px 4px 0 var(--color-neutral-dark);
+
+  &:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--color-neutral-dark);
+    background-color: var(--color-sky-blue);
+  }
+
+  &.selected {
+    background-color: var(--color-soft-teal);
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0 var(--color-neutral-dark);
+    border-color: var(--color-neutral-dark);
+
+    .program-info .program-name {
+      color: white;
+    }
+  }
+
+  .program-info {
+    flex: 1;
+    .program-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--color-neutral-dark);
+    }
+  }
+}

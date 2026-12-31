@@ -1,0 +1,94 @@
+<div class="game-detail-card" *ngIf="game">
+  <div class="game-detail-container" (click)="toggleExpand()" [class.is-expanded]="expanded">
+    <div class="stat-item">
+      <span class="label">Date</span>
+      <span class="value">
+        {{ date }}
+        <span class="time">{{ time }}</span>
+      </span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Précision</span>
+      <span class="value">{{ accuracy }}%</span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Score</span>
+      <span class="value">{{ game.score }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Max Score</span>
+      <span class="value">{{ game.scoreMax }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="label">Durée</span>
+      <span class="value">{{ setTimer() }}s</span>
+    </div>
+
+    <div class="stat-item" *ngIf="game.program.movements?.length != 0">
+      <span class="label">Mouvements</span>
+      <span class="value">{{ game.movementResults.length }}/{{ game.program.movements?.length }}</span>
+    </div>
+
+    <div class="expand-chevron" *ngIf="game.program.movements?.length != 0">
+      <span class="chevron" [class.rotated]="expanded">▼</span>
+    </div>
+  </div>
+
+  <div class="game-expanded-panel" [class.show]="expanded" *ngIf="game.program.movements?.length != 0">
+    <div class="expanded-content">
+      <!-- Section Mouvements réels -->
+      <div class="feedback-section" *ngIf="result?.feedback">
+        <h4>Feedback</h4>
+        <p class="feedback">{{ result?.feedback }}</p>
+      </div>
+      <div class="movements-section">
+        <h4> Détails des mouvements effectués</h4>
+        <div *ngIf="game.movementResults && game.movementResults.length > 0; else noMovements" class="movement-list"
+          [class.has-photos-grid]="result && result.cameraPics && result.cameraPics.length > 0">
+          <div class="movement-item" *ngFor="let mr of game.movementResults; let i = index"
+            [class.has-photo]="result && result.cameraPics && result.cameraPics[i]"
+            (click)="result && result.cameraPics && result.cameraPics[i] && openLightbox(mr, getPhotoUrl(result.cameraPics[i]))">
+            <div class="movement-info">
+              <span class="movement-name"> {{ mr?.movement?.name }}</span>
+              <div class="movement-meta">
+                <span class="movement-score">Score : <strong>{{ mr?.score }}</strong> / 5</span>
+                <span class="photos-indicator" *ngIf="result && result.cameraPics && result.cameraPics[i]">
+                  Voir photos 🔍
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <ng-template #noMovements>
+          <p class="no-data-msg">Aucune donnée de mouvement individuel pour cette session historique.</p>
+        </ng-template>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Modal Popup / Lightbox -->
+  <div class="lightbox-modal" *ngIf="showLightbox" (click)="closeLightbox()">
+    <div class="lightbox-content" (click)="$event.stopPropagation()">
+      <button class="close-btn" (click)="closeLightbox()">&times;</button>
+      <h3 class="lightbox-title"> {{ selectedMovementName }}</h3>
+      <p class="lightbox-score">Score : <strong>{{ selectedMovementScore }}</strong> / 5</p>
+
+      <div class="lightbox-images">
+        <div class="lightbox-image-box">
+          <span class="lightbox-image-title">Modèle</span>
+          <div class="lightbox-img-wrapper">
+            <img [src]="selectedMovementModelImage" alt="Modèle" class="mvt-img">
+          </div>
+        </div>
+        <div class="lightbox-image-box">
+          <span class="lightbox-image-title">Photo souvenir</span>
+          <div class="lightbox-img-wrapper">
+            <img [src]="selectedMovementPhoto" alt="Photo capturée" class="child-img mirrored-result">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

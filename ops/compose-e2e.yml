@@ -1,0 +1,48 @@
+services:
+  front:
+    image: frontend-dysco
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile
+      args:
+        - ENVIRONMENT=docker-e2e
+    ports:
+      - "8082:80"
+    depends_on:
+      - back
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  back:
+    image: backend-dysco
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    ports:
+      - "8083:9428"
+    command: ["npm", "run", "start:e2e"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9428/api/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  playwright:
+    image: playwright-dysco
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile.e2e
+      args:
+        - ENVIRONMENT=docker-e2e
+    depends_on:
+      - front
+      - back
+    environment:
+      - PLAYWRIGHT_ENV=docker
+    volumes:
+      - ../front-end/e2e:/app/e2e
+      - ./e2e-results/playwright-report:/app/playwright-report
+      - ./e2e-results/tests-results:/app/test-results
+    command: [ "npx", "playwright", "test", "--project=docker" ]

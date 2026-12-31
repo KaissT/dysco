@@ -1,0 +1,67 @@
+<div class="score-screen-container">
+
+  <!-- Écran sans photos -->
+  <div *ngIf="!hasPhotos" class="no-photos-section">
+    <div class="no-photos-content">
+      <h1 class="big-message">Tu feras mieux la prochaine fois!</h1>
+      <p class="subtitle">Aucune photo n'a été capturée</p>
+    </div>
+    <div class="actions">
+      <app-button class="secondary-btn" (click)="goProgramPage()" label="Rejouer" icon="fas fa-undo" color="coral"></app-button>
+      <app-button class="primary-btn" (click)="goHome()" label="Retour à l'accueil" icon="fas fa-home" color="teal"></app-button>
+      <app-button *ngIf="(user$ | async) === 'Ergo'" class="tertiary-btn" (click)="goSettingPage()" label="Réglages" icon="fas fa-cog" color="sky"></app-button>
+    </div>
+  </div>
+
+  <!-- Écran avec photos -->
+  <div *ngIf="hasPhotos" class="with-photos-section">
+
+    <div class="feedback-card">
+      <h1 class="bravo-title">Bravo {{ childFirstName }}!</h1>
+      <h2 class="program-title">"{{ programName }}" terminé avec succès</h2>
+      <div class="feedback">
+        <h2>Un petit bilan sur ta partie :</h2>
+        <textarea
+          name="feedback"
+          id="feedback"
+          [(ngModel)]="feedback"
+          placeholder="Écris ton bilan de la partie ici..."
+          rows="1"
+          (input)="adjustHeight($event)">
+        </textarea>
+      </div>
+      <div class="stats">
+        <div id="points-score" class="stat-box">
+          <span class="label">Score total : </span>
+          <span class="value">{{ results?.score }}</span>
+        </div>
+
+        <div id="mvt-score" class="stat-box">
+          <span class="label">{{ (results?.movementsCompleted ?? 0) > 1 ? 'Mouvements complétés' : 'Mouvement complété' }} :</span>
+          <span class="value">{{ results?.movementsCompleted }} / {{ results?.totalMovements }}</span>
+        </div>
+      </div>
+
+      <h3 class="photos-title">Tes photos souvenirs :</h3>
+      <div class="photo-grid">
+        <div *ngFor="let pair of photoMovementPairs" class="photo-pair" [ngClass]="'score-theme-' + pair.score">
+          <div class="movement-image">
+            <img [src]="pair.movementImage" alt="Mouvement" class="movement-img">
+          </div>
+          <div class="photo-card">
+            <img [src]="pair.photo" alt="Exercice réussi" class="mirrored-result">
+          </div>
+          <div class="score-image">
+            <p>Score : {{pair.score}} / 5</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <app-button class="secondary-btn" (click)="goProgramPage()" label="Rejouer" icon="fas fa-undo" color="coral"></app-button>
+        <app-button class="primary-btn" (click)="goHome()" label="Retour à l'accueil" icon="fas fa-home" color="teal"></app-button>
+        <app-button *ngIf="(user$ | async) === 'Ergo'" class="tertiary-btn" (click)="goSettingPage()" label="Réglages" icon="fas fa-cog" color="sky"></app-button>
+      </div>
+    </div>
+  </div>
+</div>

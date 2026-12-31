@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+node_modules/
+database/*
+!database/e2e-starter/
+!database/disorder.data.json
+!database/movement.data.json
+!database/program.data.json
+!database/.gitkeep

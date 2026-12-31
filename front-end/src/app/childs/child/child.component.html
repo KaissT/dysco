@@ -1,0 +1,21 @@
+<div class="card-wrapper">
+
+  <div class="btn-delete-wrapper" *ngIf="(user$ | async) !== 'Enfant'">
+    <app-button (clicked)="deleteChild()" icon="fas fa-trash" color="coral" [small]="true"></app-button>
+  </div>
+
+  <app-profile-card
+    *ngIf="child"
+    [isAddMode]="false"
+    [title]="child.firstName"
+    [subtitle]="child.pseudo"
+    [avatarSrc]="child.photo">
+
+    <div class="icon-actions" *ngIf="(user$ | async) !== 'Enfant'">
+      <app-button (clicked)="editChild()" icon="fas fa-pen"       color="white" [small]="true"></app-button>
+      <app-button (clicked)="statChild()" icon="fas fa-chart-bar" color="sky"   [small]="true"></app-button>
+    </div>
+    <app-button (clicked)="selectChild()" label="Choisir" color="coral" [fullWidth]="true"></app-button>
+
+  </app-profile-card>
+</div>

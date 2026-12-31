@@ -1,0 +1,13 @@
+<div class="header">
+  <div class="header-left">
+    <h1 class="logo">
+      <i id="go-back-arrow" class="fas fa-arrow-left" *ngIf="canGoBack" (click)="goBack()"></i>
+    </h1>
+  </div>
+  <div class="header-right" *ngIf="user$ | async as user">
+    <div class="user-badge">
+      <i class="fas fa-user-astronaut"></i>
+      <p>Coucou, <strong>{{user}}</strong> !</p>
+    </div>
+  </div>
+</div>

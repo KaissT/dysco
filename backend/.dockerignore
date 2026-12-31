@@ -1,0 +1,20 @@
+# Dépendances locales
+node_modules/
+
+# Fichiers Git
+.git
+.gitignore
+
+# Data test
+database/e2e/
+
+# Documentation
+README.md
+
+# Fichiers de configuration locaux (Linting)
+.eslintignore
+.eslintrc.js
+
+# Fichiers d'environnement
+.env
+.idea

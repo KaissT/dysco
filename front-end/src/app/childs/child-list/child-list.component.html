@@ -1,0 +1,15 @@
+<div class="container">
+  <div class="grid">
+    <div class="child-item" *ngFor="let child of children">
+      <app-child [child]="child" (childEdited)="onChildEdited($event)" (childSelected)="onChildSelected($event)" (childStat)="onChildStat($event)"></app-child>
+    </div>
+
+    <div class="add-item" *ngIf="(user$ | async) !== 'Enfant'">
+      <app-profile-card
+        role = "button"
+        [isAddMode]="true"
+        title="Ajouter"
+        (click)="onAddChild()"></app-profile-card>
+    </div>
+  </div>
+</div>

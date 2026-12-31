@@ -1,0 +1,129 @@
+<div class="container" *ngIf="currentProgram">
+    <div class="identity">
+        <div class="inputs">
+            <h2>Nom du programme</h2>
+            <input
+                type="text"
+                id="input-program-name"
+                placeholder="Nom du programme"
+                [(ngModel)]="currentProgram!.name"
+                autocomplete="off">
+          <p class="warn" *ngIf="nameInputVerified == false"  >Veuillez renseigner le nom  !</p>
+
+        </div>
+
+        <div class="photo">
+            <div class="cover">
+                <span *ngIf="!currentProgram?.image" class="material-symbols-outlined placeholder">image</span>
+                <img *ngIf="currentProgram?.image" [src]="currentProgram.image" alt="img du programme">
+            </div>
+            <input type="file" id="cover-input" accept="image/*" hidden #coverInput (change)="onCoverImageChange($event)">
+            <button type="button" (click)="coverInput.click()">Changer l'image</button>
+        </div>
+
+        <h2 class="section-title">Accessible aux profils</h2>
+        <div class="tags" >
+            <app-disorder
+                *ngFor= "let disorder of allDisorders"
+                [disorder]="disorder.name"
+                [selected]="isTagSelected(disorder)"
+                (toggled)="toggleDisorder(disorder)"
+                class="tag"
+            ></app-disorder>
+            <div class="addDis">
+                <button id="add" type="button" (click)="onAddDisorderClick()">+</button>
+                <input
+                    *ngIf="showAddDisorder"
+                    type="text"
+                    name="disorder"
+                    id="addDisorder"
+                    [(ngModel)]="addDisorderValue"
+                    (keyup.enter)="addDisorder()"
+                >
+            </div>
+        </div>
+    </div>
+    <div class="profile">
+        <div class="therap panel">
+            <div class="setup-therap">
+                <h1>Séquence de mouvements</h1>
+                <button type="button" class="save-btn" (click)="onSaveButton()">Enregistrer</button>
+            </div>
+
+            <div class="movement-list" id="sequence-list">
+                <div *ngFor="let movement of currentProgram.movements; let i = index" class="movement-item">
+                    <div class="movement-thumb">
+                        <span *ngIf="!movement.image" class="material-symbols-outlined movement-thumb-icon">X</span>
+                        <img *ngIf="movement.image" [src]="movement.image" alt="Mouvement" class="movement-thumb-image">
+                    </div>
+                    <span
+                        class="movement-name"
+                        contenteditable="true"
+                        (input)="onMovementNameInput(i, $event)"
+                        (blur)="onMovementNameInput(i, $event)">{{ movement.name }}</span>
+                    <button type="button" class="movement-remove" (click)="removeMovement(i)">
+                        X
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="setup panel">
+            <h1>Bibliothèque de mouvements</h1>
+            <div class="library-grid" id="library-scroll">
+                <div
+                    class="library-card-wrapper"
+                    *ngFor="let movement of allMovements">
+                    <button
+                        type="button"
+                        class="library-card"
+                        (click)="addMovementFromLibrary(movement)"
+                        [title]="movement.name">
+                        <img *ngIf="movement.image" [src]="movement.image" alt="Mouvement" class="library-card-image">
+                        <span *ngIf="!movement.image" class="material-symbols-outlined">X</span>
+                    </button>
+                    <button
+                        *ngIf="movement.id > 42"
+                        type="button"
+                        class="library-card-delete"
+                        (click)="deleteMovementFromLibrary($event, movement)"
+                        title="Supprimer le mouvement">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <button
+                    type="button"
+                    class="library-card library-card-add"
+                    (click)="openAddMovementModal()"
+                    aria-label="Ajouter un mouvement">
+                    +
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" [attr.aria-hidden]="!showAddMovementModal" (click)="closeAddMovementModal()" *ngIf="showAddMovementModal">
+    <div class="modal" role="dialog" aria-labelledby="modal-new-movement-title" (click)="$event.stopPropagation()">
+        <button type="button" class="modal-close" (click)="closeAddMovementModal()" aria-label="Fermer">
+            <span class="material-symbols-outlined">X</span>
+        </button>
+        <h3 id="modal-new-movement-title">Nouveau mouvement</h3>
+        <div class="modal-content">
+            <label for="input-movement-name">Nom du mouvement</label>
+            <input
+                type="text"
+                id="input-movement-name"
+                placeholder="Nom du mouvement"
+                [(ngModel)]="newMovementName"
+                autocomplete="off">
+            <label for="input-movement-image" style="margin-top: 1rem;">Image (optionnel)</label>
+            <input type="file" id="input-movement-image" accept="image/*" #movementImageInput (change)="onMovementImageChange($event)">
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="cancel-btn" (click)="closeAddMovementModal()">Annuler</button>
+            <button type="button" class="save-btn" (click)="confirmAddMovement()">Confirmer</button>
+        </div>
+    </div>
+</div>

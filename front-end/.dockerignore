@@ -1,0 +1,16 @@
+dist/
+nodes_modules/
+.angular/
+
+# Dossiers de tests
+e2e/
+playwright-report/
+test-results/
+
+# 4. Fichiers Git & IDE
+.git
+.gitignore
+.editorconfig
+
+# Documentation
+README.md

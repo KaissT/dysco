@@ -1,0 +1,5 @@
+<button class="role-card card-{{color}}" (click)="onClick()">
+  <i *ngIf="icon" class="{{icon}}"></i>
+  <span *ngIf="title">{{title}}</span>
+  <ng-content></ng-content>
+</button>

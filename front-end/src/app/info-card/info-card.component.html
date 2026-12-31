@@ -1,0 +1,7 @@
+<div class="info-card card-{{color}} align-{{align}}">
+  <div class="card-icon"><i *ngIf="icon" class="{{icon}}"></i></div>
+  <h2 *ngIf="title">{{title}}</h2>
+  <div class="card-content">
+    <ng-content></ng-content>
+  </div>
+</div>

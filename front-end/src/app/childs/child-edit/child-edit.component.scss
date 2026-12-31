@@ -1,0 +1,227 @@
+.container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2rem;
+    margin-top: 15px;
+    justify-content: center;
+    .identity {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 220px;
+        border: solid 4px black;
+        border-radius: 25px;
+        padding: 15px;
+        background-color: white;
+
+        .photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            gap: 0.75rem;
+
+            img {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+                border-radius: 12px;
+                border: solid 3px black;
+
+            }
+
+            button {
+                width: 70%;
+                font-size: 1em;
+            }
+        }
+
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 0.25rem;
+
+            h2 {
+                margin: 0.75rem 0 0.25rem;
+            }
+
+            input {
+                width: 100%;
+                box-sizing: border-box;
+                min-height: 50px;
+                font-size: 1.4rem;
+                border-radius: 7px;
+                padding: 10px;
+            }
+        }
+    }
+
+    .profile {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 0.75rem;
+        border: solid 4px black;
+        border-radius: 25px;
+        padding: 15px;
+        background-color: white;
+        max-width: 900px;
+        .therap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+
+            .tags {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.5rem;
+
+                .addDis{
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 0.5rem;
+
+                    #add{
+                        display: inline-flex;
+                        align-items: center;
+
+                        min-height: 0;
+
+
+                        border: dotted 2px black;
+                        border-radius: 30px;
+                        background-color: rgb(224, 224, 224);
+                        color: black;
+
+                        padding: 6px 20px;
+                        cursor: pointer;
+                    }
+
+                    #addDisorder {
+                        display: inline-flex;
+                        align-items: center;
+                        min-height: 0;
+                        border: solid 2px black;
+                        border-radius: 30px;
+                        background-color: rgb(255, 255, 255);
+                        color: black;
+
+                        padding: 6px 20px;
+                    }
+                }
+            }
+
+
+
+
+
+            .setup-therap {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+
+                .save-btn{
+                    background-color: rgb(40, 148, 13);
+                }
+                .save-btn:hover{
+                    background-color: rgb(24, 79, 10);
+                }
+                .save-btn:active,
+                .save-btn:active {
+                background-color: rgb(136, 190, 136) ;
+                }
+            }
+        }
+
+        .setup {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            #timepExe {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 0.5rem;
+
+                h2 {
+                    margin: 0;
+                    white-space: nowrap;
+                }
+
+                input#time {
+                    width: 70px;
+                    text-align: center;
+                    box-sizing: border-box;
+                    height: 40px;
+                    width: 40px;
+                    border-radius: 7px;
+                    padding: 5px;
+                }
+
+                p {
+                    margin: 0;
+                }
+            }
+            .pgm-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                width: 100%;
+                padding: 20px 0;
+            }
+
+            .pgm-grid {
+                margin: 20px 0;
+                padding: 10px;
+                display: grid;
+                grid-template-columns: repeat(auto-fit, 275px);
+                gap: 70px 10px;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .pgm-card{
+                border-radius: 20px;
+            }
+        }
+    }
+}
+
+.container > .identity,
+.container > .profile {
+  height: auto;
+  align-self: stretch;
+}
+.add{
+	border-radius: 15px;
+	border: 7px dotted black;
+	background: rgba(215, 215, 215, 0.43);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+
+}
+.add-button{
+	font-size: 5rem;
+	border: 0;
+	background-color: transparent;
+	font-weight: 700;
+	color: black;
+	cursor: pointer;
+}
+
+.warn{
+  color: red;
+  font-weight: bold;
+}
+
+.pgm-card{
+  transform: scale(0.9);
+}

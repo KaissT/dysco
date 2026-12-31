@@ -1,0 +1,14 @@
+<div class="container">
+  <div class="header">
+    <app-title>{{ currentChild?.pseudo }}</app-title>
+  </div>
+  <div class="grid">
+    <div class="program-item" *ngFor="let program of programs">
+      <app-program [program]="program" [childId]="currentChild?.id" (programSelected)="onProgramSelected($event)" (programRemoved)="onProgramRemoved($event)"></app-program>
+    </div>
+
+    <div class="add-item" *ngIf="(user$ | async) !== 'Enfant'">
+      <app-profile-card [isAddMode]="true" title="Ajouter" (click)="onAddPgm()"></app-profile-card>
+    </div>
+  </div>
+</div>

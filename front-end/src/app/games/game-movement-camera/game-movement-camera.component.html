@@ -1,0 +1,13 @@
+<div class="camera-wrapper">
+  <div class="flash-overlay" [class.active]="isFlashing"></div>
+
+  <video [hidden]="capturedImage"
+         #videoElement
+         autoplay playsinline
+         class="mirrored"></video>
+
+  <img *ngIf="capturedImage"
+       [src]="capturedImage"
+       class="mirrored-image"
+       alt="Capture de l'exercice">
+</div>

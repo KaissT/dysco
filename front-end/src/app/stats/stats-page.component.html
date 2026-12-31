@@ -1,0 +1,36 @@
+<div class="page">
+
+  <app-title>{{child?.firstName}}</app-title>
+
+  <div class="stats-container">
+    <p> Programme : {{lastProgram?.name}}</p>
+    <p> Nombre de parties : {{lastProgramGames.length}}</p>
+    <p> Précision moyenne: {{accuracy}}%</p>
+
+  </div>
+  <div class="chart-container">
+  <app-stats-chart *ngIf="lastProgramGames.length > 0"
+      [data]="lastProgramGames"
+      (gameClicked)="onGameClicked($event)"
+  >
+    </app-stats-chart>
+  </div>
+
+  <div class="programs-container">
+    <app-stats-program-item *ngFor="let program of programsPlayed"
+        [program]="program"
+        [isSelected]="program.id === lastProgram?.id"
+        (click)="onChangeProgram(program)"
+    >
+    </app-stats-program-item>
+  </div>
+</div>
+
+<div class="games-detail">
+  <h2>Parties de {{lastProgram?.name}}</h2>
+  <div class="game-list">
+    <div class="game" *ngFor="let game of lastProgramGames" #gameItem>
+      <app-game-detail [game]="game" [child]="child"></app-game-detail>
+    </div>
+  </div>
+</div>

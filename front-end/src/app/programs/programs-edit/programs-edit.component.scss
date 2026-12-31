@@ -1,0 +1,425 @@
+.container {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2rem;
+    margin: 0;
+    padding: 24px;
+    justify-content: center;
+    min-height: calc(100vh - 48px);
+
+    .identity {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: 300px;
+        border-radius: 28px;
+        padding: 20px;
+        background-color: white;
+        box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+
+        .photo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 1rem;
+            width: 100%;
+            gap: 0.75rem;
+
+            .cover {
+                width: 170px;
+                height: 170px;
+                border-radius: 16px;
+                border: 3px dashed rgba(0, 0, 0, 0.20);
+                background: rgba(0, 0, 0, 0.03);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+            }
+
+            .placeholder {
+                font-size: 32px;
+                opacity: 0.5;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 16px;
+                border: none;
+
+            }
+
+            button {
+                width: 70%;
+                font-size: 1em;
+                border-radius: 999px;
+                background: var(--color-soft-coral);
+            }
+
+            button:hover {
+                background: #e77f76;
+            }
+        }
+
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 0.25rem;
+
+            h2 {
+                margin: 0.75rem 0 0.25rem;
+            }
+
+            input {
+                width: 100%;
+                box-sizing: border-box;
+                min-height: 20px;
+                border-radius: 7px;
+                padding: 10px;
+                border: 3px solid rgba(0, 0, 0, 0.18);
+            }
+        }
+
+        .section-title {
+            margin-top: 18px;
+            margin-bottom: 10px;
+        }
+    }
+
+    .profile {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 0.75rem;
+        border-radius: 28px;
+        padding: 20px;
+        background-color: transparent;
+        max-width: 900px;
+
+        .panel {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+            box-shadow: 0 18px 32px rgba(0, 0, 0, 0.18);
+        }
+
+        .therap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            .setup-therap {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 1rem;
+
+                h1 {
+                    margin: 0;
+                }
+
+                .page-actions {
+                    display: inline-flex;
+                    gap: 10px;
+                    align-items: center;
+                }
+
+                .cancel-btn {
+                    background: white;
+                    color: black;
+                }
+
+                .cancel-btn:hover {
+                    background: rgba(0, 0, 0, 0.06);
+                }
+
+                .save-btn{
+                    background-color: var(--color-sage-green);
+                }
+
+                .save-btn:hover{
+                    background-color: #4d8b5f;
+                }
+
+                .save-btn:active {
+                    background-color: #7fbf93;
+                }
+            }
+        }
+
+        .setup {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            h1 {
+                margin-top: 0;
+            }
+        }
+    }
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+
+    .addDis{
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        #add{
+            display: inline-flex;
+            align-items: center;
+            min-height: 0;
+            border: dotted 2px black;
+            border-radius: 30px;
+            background-color: rgb(224, 224, 224);
+            color: black;
+            padding: 6px 20px;
+            cursor: pointer;
+        }
+
+        #addDisorder {
+            display: inline-flex;
+            align-items: center;
+            min-height: 0;
+            border: solid 2px black;
+            border-radius: 30px;
+            background-color: rgb(255, 255, 255);
+            color: black;
+            padding: 6px 20px;
+        }
+    }
+}
+
+.movement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-height: 320px;
+    overflow: auto;
+    padding-right: 6px;
+}
+
+.movement-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    border: 2px solid rgba(0, 0, 0, 0.10);
+    background: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.movement-drag {
+    opacity: 0.55;
+    cursor: grab;
+}
+
+.movement-thumb {
+    width: 56px;
+    height: auto;
+    border-radius: 14px;
+    background: rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.movement-thumb img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+}
+
+.movement-thumb-icon {
+    opacity: 0.35;
+}
+
+.movement-name {
+    flex: 1;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.movement-remove {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 4px solid black;
+    background: transparent;
+    color: black;
+}
+
+.movement-remove:hover {
+    background: rgba(0, 0, 0, 0.06);
+}
+
+.add-movement {
+    margin-top: 10px;
+    width: 100%;
+    border-radius: 18px;
+    border-style: dashed;
+    background: white;
+    color: black;
+}
+
+.library-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    max-height: 280px;
+    overflow: auto;
+    padding-right: 6px;
+}
+
+.library-card-wrapper {
+    position: relative;
+    display: inline-flex;
+}
+
+.library-card-delete {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 20px;
+    height: 20px;
+    min-height: unset;
+    border-radius: 50%;
+    border: none;
+    background: #e74c3c;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.library-card-delete:hover {
+    background: #c0392b;
+}
+
+.library-card {
+    width: 86px;                 /* or max-width if you want smaller buttons for small images */
+    height: auto;                /* let the content determine the height */
+    border-radius: 18px;
+    background: white;
+    border: 2px solid rgba(0, 0, 0, 0.14);
+    color: black;
+    font-size: 2em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.library-card img {
+    width: 100%;                 /* fill the button’s width (86px) */
+    height: auto;                /* keep the original aspect ratio */
+    display: block;              /* remove unwanted extra space below inline images */
+    border-radius: 18px;
+}
+
+.library-card-add {
+    border-style: dashed;
+}
+
+// Modal
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 1rem;
+}
+
+.modal {
+    position: relative;
+    background: #fff;
+    border-radius: 24px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    padding: 1.5rem;
+    max-width: 420px;
+    width: 100%;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: transparent;
+    color: black;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.modal-content input {
+    width: 100%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    padding: 10px;
+    border: 3px solid rgba(0, 0, 0, 0.18);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.modal-actions .cancel-btn {
+    background: white;
+    color: black;
+}
+
+.modal-actions .save-btn {
+    background-color: var(--color-sage-green);
+}
+
+.container > .identity,
+.container > .profile {
+  height: auto;
+  align-self: stretch;
+}
+
+.setup.panel {
+    min-height: 500px;   /* or 600px, whatever you prefer */
+}
+
+.library-grid {
+    max-height: 400px;   /* increase from 280px to show more cards */
+}
+
+
+.warn{
+  color: red;
+  font-weight: bold;
+}

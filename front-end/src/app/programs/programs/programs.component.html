@@ -1,0 +1,31 @@
+<div class="card-wrapper">
+
+  <button
+    class="btn-remove"
+    *ngIf="(user$ | async) !== 'Enfant' && program?.id != 1"
+    (click)="removeFromChild()"
+    title="Retirer du profil">
+    <i class="fas fa-minus"></i>
+  </button>
+
+  <app-profile-card
+    *ngIf="program"
+    [isAddMode]="false"
+    [imageMode]="true"
+    [title]="program.name"
+    [avatarSrc]="program.image">
+
+    <div class="icon-actions" *ngIf="(user$ | async) !== 'Enfant' && program.id != 1">
+      <div class="actions-grid">
+        <app-button (clicked)="cloneProgram()" icon="fas fa-clone" color="white" [small]="true"></app-button>
+        <app-button (clicked)="editProgram()"  icon="fas fa-cog"   color="sky"   [small]="true"></app-button>
+        <div class="centered-row">
+          <app-button (clicked)="deleteProgram()" icon="fas fa-trash" color="coral" [small]="true"></app-button>
+        </div>
+      </div>
+    </div>
+
+    <app-button (clicked)="selectProgram()" label="Sélectionner" color="coral" [fullWidth]="true" [small]="true"></app-button>
+
+  </app-profile-card>
+</div>

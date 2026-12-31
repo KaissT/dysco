@@ -1,0 +1,17 @@
+.idea/
+.DS_Store
+node_modules/
+.angular/
+dist/
+
+# Résultats des tests e2e
+ops/e2e-results/
+playwright-report/
+test-results/
+
+# Illustrations de Tools to Grow OT : droits réservés, non redistribuées
+front-end/src/assets/exercices/mvt_*.jpg
+maquette/resources/movement_*.jpg
+
+# VidÃ©o de test oÃ¹ une personne est reconnaissable
+front-end/src/assets/mock-static.mp4

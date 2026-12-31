@@ -1,0 +1,20 @@
+<button *ngIf="!route"
+  class="playful-button btn-{{color}}" 
+  [class.full-width]="fullWidth"
+  [class.small]="small"
+  (click)="onClick()">
+  <i *ngIf="icon" class="{{icon}}"></i>
+  <span *ngIf="label">{{label}}</span>
+  <ng-content></ng-content>
+</button>
+
+<button *ngIf="route"
+  class="playful-button btn-{{color}}" 
+  [class.full-width]="fullWidth"
+  [class.small]="small"
+  [routerLink]="route"
+  (click)="onClick()">
+  <i *ngIf="icon" class="{{icon}}"></i>
+  <span *ngIf="label">{{label}}</span>
+  <ng-content></ng-content>
+</button>

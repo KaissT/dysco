@@ -1,0 +1,28 @@
+<div class="backdrop" *ngIf="isOpen" (click)="onClose()"></div>
+
+<div class="drawer-panel" [class.open]="isOpen">
+
+  <div class="drawer-header">
+    <h3>Mes Programmes</h3>
+  </div>
+
+  <div class="drawer-body">
+    <ng-content></ng-content>
+    <div class="programs-list">
+      <div *ngFor="let program of allPrograms">
+        <app-programs-drawer-item [program]="program" (click) = 'onSelected(program)' [selected]="isSelected(program)"></app-programs-drawer-item>
+      </div>
+    </div>
+  </div>
+
+  <div class="drawer-footer">
+    <button class="btn-add" (click)="onAdd()">
+      <i class="fas fa-plus"></i>
+      Ajouter un programme
+    </button>
+    <button class="btn-confirm" (click)="onClose()">
+      Valider
+    </button>
+  </div>
+
+</div>

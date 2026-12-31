@@ -1,0 +1,120 @@
+<div class="page">
+  <app-hand-track-game 
+    class="game" 
+    (scoreChange)="getScore($event)" 
+    (nbBubbles)="getNbBubbles($event)" 
+    (cameraLoaded)="onCameraLoaded()"
+    [timeLeft]="selectedTime" 
+    [start]="start" 
+    [bubbleRadius]="bubbleRadius" 
+    [bubbleSpeed]="bubbleSpeed" 
+    [nbFinger]="selectedFingers" 
+    [gameMode]="gameMode"></app-hand-track-game>
+
+  <div class="info">
+    <div class="score" *ngIf="(score>0 && !start && !removeConfig) || start">
+      <i class="fas fa-star"></i>
+      <span>{{ score }}</span>
+    </div>
+
+    <div class="options-container" *ngIf="!removeConfig">
+
+      <div class="section-block section-time">
+        <h3 class="section-title"><i class="fas fa-stopwatch"></i> Durée : {{ timeLabels[selectedTimeIndex] }}</h3>
+        <div class="time-slider-wrapper">
+          <input type="range" class="styled-slider" min="0" max="6" step="1" [(ngModel)]="selectedTimeIndex">
+          <div class="time-ticks">
+            <span *ngFor="let label of timeLabels" class="tick-label">{{ label }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block section-fingers">
+        <h3 class="section-title"><i class="fas fa-hand-paper"></i> Doigts utilisés</h3>
+        <div class="finger-selection">
+          <div class="choose-box">
+            <input type="radio" id="finger-1" name="fingerChoice" [value]="1" [(ngModel)]="selectedFingers">
+            <label for="finger-1">
+              <img src="assets/hands/hand_17.png" class="hand-icon" alt="Index seul">
+              <span>Index seul</span>
+            </label>
+          </div>
+          <div class="choose-box">
+            <input type="radio" id="finger-2" name="fingerChoice" [value]="2" [(ngModel)]="selectedFingers">
+            <label for="finger-2">
+              <img src="assets/hands/hand_3.png" class="hand-icon" alt="Pouce et index">
+              <span>Pouce et index</span>
+            </label>
+          </div>
+          <div class="choose-box">
+            <input type="radio" id="finger-3" name="fingerChoice" [value]="3" [(ngModel)]="selectedFingers">
+            <label for="finger-3">
+              <img src="assets/hands/hand_4.png" class="hand-icon" alt="Pouce et majeur">
+              <span>Pouce et majeur</span>
+            </label>
+          </div>
+          <div class="choose-box">
+            <input type="radio" id="finger-4" name="fingerChoice" [value]="4" [(ngModel)]="selectedFingers">
+            <label for="finger-4">
+              <img src="assets/hands/hand_7.png" class="hand-icon" alt="Pouce au majeur">
+              <span>Pouce, index et majeur</span>
+            </label>
+          </div>
+          <div class="choose-box">
+            <input type="radio" id="finger-5" name="fingerChoice" [value]="5" [(ngModel)]="selectedFingers">
+            <label for="finger-5">
+              <img src="assets/hands/hand_12.png" class="hand-icon" alt="Main complète">
+              <span>Main complète</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block section-mode">
+        <h3 class="section-title"><i class="fas fa-gamepad"></i> Mode de jeu</h3>
+        <div class="mode-selection">
+          <div class="choose-box">
+            <input type="radio" id="mode-classic" name="modeChoice" value="classic" [(ngModel)]="gameMode">
+            <label for="mode-classic"><i class="fas fa-arrow-up"></i> Classique</label>
+          </div>
+          <div class="choose-box">
+            <input type="radio" id="mode-bounce" name="modeChoice" value="bounce" [(ngModel)]="gameMode">
+            <label for="mode-bounce"><i class="fas fa-random"></i> Rebondissant</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-block section-size">
+        <h3 class="section-title"><i class="fas fa-circle"></i> Taille de la bulle : {{ bubbleRadius }}</h3>
+        <div class="preview-container">
+          <canvas #sizePreviewCanvas width="200" height="200" class="bubble-preview-canvas transparent-canvas"></canvas>
+        </div>
+        <div class="slider-container">
+          <input type="range" id="bubbleRadius" min="10" max="100" class="styled-slider" [(ngModel)]="bubbleRadius" (ngModelChange)="onRadiusChange()">
+        </div>
+      </div>
+
+      <div class="section-block section-speed">
+        <h3 class="section-title"><i class="fas fa-bolt"></i> Vitesse : {{ bubbleSpeed }}</h3>
+        <div class="preview-container">
+          <canvas #speedPreviewCanvas width="300" height="50" class="speed-preview-canvas"></canvas>
+        </div>
+        <div class="slider-container">
+          <input type="range" id="bubbleSpeed" min="1" max="20" class="styled-slider" [(ngModel)]="bubbleSpeed">
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-section">
+      <app-button *ngIf="!removeConfig" (clicked)="startGame()" label={{startingText}} icon="fas fa-play" color="teal" [fullWidth]="true"></app-button>
+      <app-button *ngIf="start" (clicked)="stopGame()" label="Arrêter" icon="fas fa-stop" color="coral" [fullWidth]="true"></app-button>
+      <div class="timer" *ngIf="start" [class.timer-urgent]="timer !== null && timer < 10">{{ timer }}s</div>
+    </div>
+
+    <div class="countdown" *ngIf="removeConfig && !start">
+      <div class="countdown-title">Prêt ?</div>
+      <div class="countdown-number">{{ startingCounter }}</div>
+      <div class="countdown-sub">Positionne tois devant la caméra</div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div class="start" *ngIf="!isProgramStarted">
+  <h2 *ngIf="startingCounter > 0">Commencer le programme</h2>
+  <button class="start-button" (click)="startProgram()">{{startingText}}</button>
+</div>
+
+<div class="gamecontent-scoring" *ngIf="isProgramStarted">
+  <img [src]="movementPath" alt="no image model"/>
+
+  <div class="scoring">
+    <h3 class="nb-ex">
+      {{ numberOfExercisesCompleted > 1 ? 'Exercices complétés' : 'Exercice complété' }} :
+      {{ numberOfExercisesCompleted }}/{{ totalNumberOfMovementsToDo }}
+    </h3>
+    <h3 class="scoring-title">Score : {{score}}</h3>
+
+    <button class="photo-button" (click)="takePhoto()" [disabled]="photoTaken">
+      {{ photoTaken ? 'Photo prise ✓' : 'Prendre une photo' }}
+    </button>
+
+    <div class="scoring-button-list">
+      <button [disabled]="!photoTaken" (click)="scoreMovement(1)">1</button>
+      <button [disabled]="!photoTaken" (click)="scoreMovement(2)">2</button>
+      <button [disabled]="!photoTaken" (click)="scoreMovement(3)">3</button>
+      <button [disabled]="!photoTaken" (click)="scoreMovement(4)">4</button>
+      <button [disabled]="!photoTaken" (click)="scoreMovement(5)">5</button>
+    </div>
+
+    <h3 class="timer">Temps restant : {{seconds}}s</h3>
+
+    <div class="end-button">
+      <button class="end-program-button" (click)="endProgram()">Finir le programme</button>
+    </div>
+  </div>
+</div>

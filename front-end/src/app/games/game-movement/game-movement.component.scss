@@ -1,0 +1,45 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  //background-color: var(--color-pale-green);
+}
+
+#gamecontent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  padding-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 2rem;
+  color: var(--color-neutral-dark);
+}
+
+.exercise-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  width: 100%;
+}
+
+app-game-movement-camera {
+  flex: 0 1 600px;
+  height: 600px;
+  min-width: 300px;
+}
+
+.score {
+  flex: 1 1 600px;
+  min-width: 300px;
+}

@@ -1,0 +1,52 @@
+.camera-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* La couche de flash, invisible par défaut */
+.flash-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: white;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Quand la classe 'active' est ajoutée par Angular */
+.flash-overlay.active {
+  animation: flashAnim 0.3s ease-out;
+}
+
+/* L'animation d'éblouissement (monte à 100% d'opacité, puis redescend à 0%) */
+@keyframes flashAnim {
+  0% { opacity: 0; }
+  20% { opacity: 1; }  /* L'éblouissement maximal très rapide */
+  100% { opacity: 0; } /* Disparition en fondu */
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mirrored {
+  transform: scaleX(-1);
+}
+
+.mirrored-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
